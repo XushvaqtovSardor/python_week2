@@ -27,7 +27,7 @@ def read_events(folder) -> tuple[pd.DataFrame, dict]:
             for line in f:
                 if line.strip() == "":
                     continue
-                stats["lines"] += 1
+                stats["lines"] =stats["lines"]+1
                 try:
                     obj = json.loads(line)
                     if not isinstance(obj, dict) or any(_is_empty(obj.get(k)) for k in FIELDS):

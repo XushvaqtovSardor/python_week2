@@ -1,11 +1,9 @@
 from __future__ import annotations
-
 import argparse
 import csv
 import json
 import pathlib
 import sys
-
 import pandas as pd
 
 from .api import ApiClient
@@ -16,27 +14,17 @@ from .report import carrier_report
 
 def _blank(v) -> bool:
     return v is None or (not isinstance(v, (str, bool)) and pd.isna(v))
-
-
 def _fmt(v, formatter):
     return "" if _blank(v) else formatter(v)
-
-
 def _write_csv(path, header, rows):
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(header)
         w.writerows(rows)
-
-
 def _dt(v):
     return pd.Timestamp(v).strftime("%Y-%m-%d %H:%M:%S")
-
-
 def _d(v):
     return pd.Timestamp(v).strftime("%Y-%m-%d")
-
-
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", required=True)
@@ -93,7 +81,5 @@ def main(argv=None) -> int:
     }
     (out / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
     return 0
-
-
 if __name__ == "__main__":
     sys.exit(main())
