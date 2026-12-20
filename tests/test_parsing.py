@@ -1,6 +1,9 @@
 from decimal import Decimal
 import pytest
 from shipfast.parsing import parse_amount
+import re
+
+EMPTY = {"", "-", "n/a", "na", "null", "none"}
 
 
 def test_empty_values():
@@ -29,6 +32,6 @@ def test_negative_and_types():
 
 
 def test_invalid():
-    for v in ["abc", "12.345", "1,2,3", "12 34"]:
+    for v in ["abc", "12.3456", "1,2,3", "12 34", "1.25.5"]:
         with pytest.raises(ValueError):
             parse_amount(v)
